@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hapyy Birthday my little crab! 🌸✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffd1dc 0%, #ff9a9e 50%, #fecfef 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background Petals */
+    #petal-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: 0.1;
+      }
+    }
+
+    /* Lock Screen Card */
+    #lock-screen {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      padding: 40px 35px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(230, 57, 70, 0.25);
+      text-align: center;
+      z-index: 10;
+      max-width: 400px;
+      width: 90%;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    #lock-screen h2 {
+      color: #d63384;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .hint-text {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    .passcode-container {
+      margin: 20px 0;
+    }
+
+    .passcode-container input {
+      width: 80%;
+      padding: 12px 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+      border: 2px solid #ff85a2;
+      border-radius: 12px;
+      outline: none;
+      color: #d63384;
+      background: #fff0f5;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .passcode-container input:focus {
+      border-color: #d63384;
+      box-shadow: 0 0 10px rgba(214, 51, 132, 0.3);
+    }
+
+    #unlock-btn {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(201, 24, 74, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #unlock-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 20px rgba(201, 24, 74, 0.4);
+    }
+
+    .error-msg {
+      color: #e63946;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+      font-weight: bold;
+    }
+
+    /* Main Interactive Garden Screen */
+    #main-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      z-index: 5;
+      text-align: center;
+      padding: 20px;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .garden-title {
+      color: #c9184a;
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+    }
+
+    .garden-sub {
+      color: #800f2f;
+      font-size: 16px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    /* 17 Flowers Grid */
+    .flower-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      max-width: 800px;
+      margin-bottom: 30px;
+    }
+
+    .flower-btn {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #ff758f;
+      border-radius: 50px;
+      padding: 12px 18px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #d63384;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(201, 24, 74, 0.15);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: floatFlower 3s ease-in-out infinite alternate;
+    }
+
+    .flower-btn:hover {
+      transform: scale(1.1) rotate(3deg);
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(201, 24, 74, 0.3);
+    }
+
+    @keyframes floatFlower {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    /* Wishes Modal */
+    .card-modal {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 35px 30px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      max-width: 90%;
+      width: 450px;
+      text-align: center;
+      z-index: 20;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card-modal.active {
+      display: block;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+
+    .card-modal h2 {
+      color: #ff4d6d;
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+
+    .letter-body {
+      color: #4a4a4a;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .close-btn {
+      background: linear-gradient(135deg, #ff758f, #ff4d6d);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(255, 117, 143, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Exploding Burst Particle FX */
+    .burst-flower {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      animation: burst 1.3s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        transform: translate(0, 0) scale(0.2) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.6) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Audio Toggle Button */
+    .audio-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      border: 2px solid #ff758f;
+      color: #d63384;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Element -->
+  <audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=happy-birthday-113264.mp3" type="audio/mpeg">
+  </audio>
+  <button class="audio-btn" onclick="toggleAudio()">🎵 Music: On/Off</button>
+
+  <!-- Background Petals Container -->
+  <div id="petal-container"></div>
+
+  <!-- Lock Screen -->
+  <div id="lock-screen">
+    <h2>🔒 Secret Vault for Cathiee</h2>
+    <p class="hint-text">(Hint: what i call u the most)</p>
+    <div class="passcode-container">
+      <input type="text" id="passcode-input" placeholder="Enter password..." autofocus autocomplete="off">
+    </div>
+    <button id="unlock-btn" onclick="checkCode()">Open Secret 🌸</button>
+    <div class="error-msg" id="error-msg">Incorrect passcode! Try again, crab! 🦀💕</div>
+  </div>
+
+  <!-- Main Content Screen: 17 Flower Wishes -->
+  <div id="main-screen">
+    <div class="garden-title">🎉 Happy Sweet 17th Birthday, Cathiee! 🌸</div>
+    <div class="garden-sub">✨ Click on all 17 flowers to reveal your secret birthday wishes! ✨</div>
+
+    <div class="flower-grid" id="flower-grid">
+      <!-- 17 Flowers dynamically generated in JavaScript -->
+    </div>
+  </div>
+
+  <!-- Birthday Wish Modal -->
+  <div class="card-modal" id="card-modal">
+    <h2 id="modal-title">Wish #1</h2>
+    <div class="letter-body" id="modal-body">Wish text goes here...</div>
+    <button class="close-btn" onclick="closeMessage()">Close 💕</button>
+  </div>
+
+  <script>
+    // 17 Unique Birthday Wishes for Cathiee
+    const wishes = [
+      { flower: "🌸 Sakura", title: "Wish 1: Sweet 17!", text: "Happy Sweet 17th Birthday, Cathiee! May this milestone year bring you boundless joy and beautiful new beginnings." },
+      { flower: "🌺 Hibiscus", title: "Wish 2: Endless Smiles", text: "I hope your year is filled with non-stop laughter, heartwarming moments, and endless reasons to smile every single day." },
+      { flower: "🌷 Tulip", title: "Wish 3: Dream Big", text: "May all your biggest dreams and goals take flight this year. Never stop believing in your amazing potential!" },
+      { flower: "🌻 Sunflower", title: "Wish 4: Bright Sunshine", text: "Stay bright and radiant like a sunflower! Your energy lights up every room you walk into." },
+      { flower: "🌹 Rose", title: "Wish 5: Unconditional Love", text: "Wishing you a year surrounded by warm love, true friendships, and people who cherish you as much as you deserve." },
+      { flower: "🌼 Daisy", title: "Wish 6: Pure Happiness", text: "May your heart always be light, peaceful, and overflowing with genuine happiness throughout Chapter 17." },
+      { flower: "💐 Bouquet", title: "Wish 7: Blooming Growth", text: "Here’s to blossoming into an even more wonderful, powerful, and inspiring version of yourself this year." },
+      { flower: "🌾 Lotus", title: "Wish 8: Grace & Peace", text: "May peace, calm, and grace guide you through every challenge and victory that comes your way." },
+      { flower: "🪻 Lavender", title: "Wish 9: Sweet Memories", text: "Wishing you a year packed with unforgettable adventures, fun late-night talks, and core memories." },
+      { flower: "🏵️ Marigold", title: "Wish 10: Radiant Success", text: "May success follow you in everything you attempt. Keep striving for excellence—you're built for greatness!" },
+      { flower: "🪷 Lily", title: "Wish 11: Good Health & Vitality", text: "Wishing you vibrant health, unlimited energy, and total wellness in mind, body, and soul." },
+      { flower: "✨ Starlight", title: "Wish 12: Magic & Wonder", text: "May your 17th year be filled with unexpected surprises, magical moments, and delightful sparks of joy." },
+      { flower: "💖 Heart Flower", title: "Wish 13: Self-Love", text: "Always remember how special you are. Never forget to give yourself the love and credit you so richly deserve." },
+      { flower: "🎀 Blossom", title: "Wish 14: Endless Courage", text: "May you walk fearlessly toward every opportunity and tackle new adventures with full confidence!" },
+      { flower: "🌟 Daisy Star", title: "Wish 15: Shining Bright", text: "Keep shining bright, Cathiee! The world is so much happier and brighter with you in it." },
+      { flower: "🎉 Celebration", title: "Wish 16: Non-Stop Joy", text: "May your special day (and the entire year ahead) be as fun, fabulous, and extraordinary as you are!" },
+      { flower: "👑 Crown Bloom", title: "Wish 17: Queen of Chapter 17", text: "Welcome to Chapter 17, Queen! Go make it your absolute best year yet. Happy Birthday! 🥳💖" }
+    ];
+
+    // Generate Floating Petals
+    const petalContainer = document.getElementById('petal-container');
+    const petalEmojis = ['🌸', '🌺', '💮', '🌷', '✨', '💖', '🌼'];
+
+    function createPetals() {
+      for (let i = 0; i < 30; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.innerText = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        petal.style.animationDelay = Math.random() * 5 + 's';
+        petal.style.fontSize = (Math.random() * 16 + 14) + 'px';
+        petalContainer.appendChild(petal);
+      }
+    }
+    createPetals();
+
+    // Populate 17 Flower Buttons
+    const grid = document.getElementById('flower-grid');
+    wishes.forEach((w, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'flower-btn';
+      btn.style.animationDelay = (idx * 0.15) + 's';
+      btn.innerHTML = `<span>${w.flower}</span> Flower #${idx + 1}`;
+      btn.onclick = (e) => openWish(e, idx);
+      grid.appendChild(btn);
+    });
+
+    // Passcode Verification
+    const passInput = document.getElementById('passcode-input');
+    passInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkCode();
+    });
+
+    function checkCode() {
+      const value = passInput.value.trim().toLowerCase();
+      if (value === 'crab') {
+        document.getElementById('lock-screen').style.opacity = '0';
+        document.getElementById('lock-screen').style.transform = 'scale(0.8)';
+        
+        // Play music
+        const music = document.getElementById('bg-music');
+        music.play().catch(() => {});
+
+        setTimeout(() => {
+          document.getElementById('lock-screen').style.display = 'none';
+          document.getElementById('main-screen').style.display = 'flex';
+        }, 500);
+      } else {
+        const errorMsg = document.getElementById('error-msg');
+        errorMsg.style.display = 'block';
+        passInput.value = '';
+        passInput.focus();
+      }
+    }
+
+    // Burst Animation & Open Wish
+    function openWish(e, index) {
+      const wish = wishes[index];
+      document.getElementById('modal-title').innerText = `${wish.flower} — ${wish.title}`;
+      document.getElementById('modal-body').innerText = wish.text;
+
+      const modal = document.getElementById('card-modal');
+      modal.classList.add('active');
+
+      const x = e.clientX || window.innerWidth / 2;
+      const y = e.clientY || window.innerHeight / 2;
+
+      for (let i = 0; i < 35; i++) {
+        const flower = document.createElement('div');
+        flower.className = 'burst-flower';
+        flower.innerText = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+        flower.style.left = x + 'px';
+        flower.style.top = y + 'px';
+        flower.style.fontSize = (Math.random() * 22 + 18) + 'px';
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 260 + 100;
+        const tx = Math.cos(angle) * velocity + 'px';
+        const ty = Math.sin(angle) * velocity + 'px';
+
+        flower.style.setProperty('--tx', tx);
+        flower.style.setProperty('--ty', ty);
+
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 1300);
+      }
+    }
+
+    function closeMessage() {
+      document.getElementById('card-modal').classList.remove('active');
+    }
+
+    // Audio Controller Toggle
+    function toggleAudio() {
+      const music = document.getElementById('bg-music');
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+  </script>
+</body>
+</html>
